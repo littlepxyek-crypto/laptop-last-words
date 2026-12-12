@@ -26,7 +26,10 @@ def main():
     validate(ENTRY)
     target = output_path()
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(ENTRY, encoding="utf-8")
+    payload = ENTRY.encode("utf-8")
+    target.write_bytes(payload)
+    if target.read_bytes() != payload:
+        raise RuntimeError("entry.txt read-back does not match the entry")
 
 
 if __name__ == "__main__":
